@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Virtual environment
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime / process
+pids/
+*.pid
+*.seed
+
+# Coverage & test output
+coverage/
+.nyc_output/
+
+# Build output
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Optional npm cache
+.npm
+
+# Optional eslint cache
+.eslintcache
