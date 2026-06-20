@@ -2,13 +2,20 @@ const express = require("express");
 const { MongoClient, ObjectId } = require("mongodb");
 
 const PORT = 3000;
-const MONGO_URI = "mongodb://admin:password@localhost:27017/";
+const MONGO_URI =
+  process.env.MONGO_URI ||
+  "mongodb://admin:password@localhost:27017/?authSource=admin";
 const DB_NAME = "userdb";
 const COLLECTION = "users";
 
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use((req, _res, next) => {
+  console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
+  next();
+});
 
 let db;
 let usersCollection;
@@ -51,6 +58,7 @@ app.post("/api/users", async (req, res) => {
       updatedAt: new Date(),
     });
     const user = await usersCollection.findOne({ _id: result.insertedId });
+    console.log("User created:", user.email);
     res.status(201).json(user);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -79,6 +87,7 @@ app.put("/api/users/:id", async (req, res) => {
       return res.status(404).json({ error: "User not found" });
     }
     const user = await usersCollection.findOne({ _id: id });
+    console.log("User updated:", user.email);
     res.json(user);
   } catch (err) {
     res.status(500).json({ error: err.message });
